@@ -27,7 +27,7 @@ export function defaultClef(creds: ResolvedClef, env: Record<string, string | un
 
 export const liveDeps: AnalyzeDeps = {
   env: process.env,
-  makeModel: (r) => vendorModel({ vendor: r.vendor, apiKey: r.apiKey, model: r.model }),
+  makeModel: (r) => vendorModel({ vendor: r.vendor, apiKey: r.apiKey, model: r.model, ...(r.baseUrl ? { baseUrl: r.baseUrl } : {}) }),
   makeClef: defaultClef,
 };
 
