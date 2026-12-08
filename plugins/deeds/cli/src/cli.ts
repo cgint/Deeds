@@ -94,8 +94,10 @@ const NO_SEQUENCES: ReadonlySet<string> = new Set();
 /** Run one command under its network policy and render the outcome. Never throws. */
 export async function runCommand(cmd: Command, ctx: CommandContext): Promise<Outcome> {
   // The vendor allowlist, plus the single host an operator opted in via DEEDS_ALLOW_HOST (a local model endpoint).
-  const extra = cmd.network === "model" || cmd.network === "model+clone" ? allowedExtraHost() : undefined;
-  const allowed = [...VENDOR_HOSTS, ...(extra ? [extra.host] : [])];
+  // Commands that need no network keep the empty allowlist, as upstream: the opt-in never loosens them.
+  const modelNet = cmd.network === "model" || cmd.network === "model+clone";
+  const extra = modelNet ? allowedExtraHost() : undefined;
+  const allowed = modelNet ? [...VENDOR_HOSTS, ...(extra ? [extra.host] : [])] : [];
   const restore = restrictNetwork(
     allowed,
     { gitHosts: cmd.network === "model+clone" ? ["github.com"] : [] },
