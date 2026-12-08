@@ -4,6 +4,8 @@
 
 <h1 align="center">Deeds</h1>
 
+> **Why this fork exists:** upstream Deeds only judges commits with cloud models (Clef on Cloudflare Workers AI, or Anthropic/OpenAI in `--mode full`). This fork lets the judging run against a **fully local or self-hosted OpenAI-compatible LLM endpoint** instead — no cloud vendor in the loop. Set `DEEDS_OPENAI_BASE_URL` (e.g. `http://pluto:40115/v1`) and `DEEDS_ALLOW_HOST` to that endpoint, then run `--mode full --vendor openai`. See [Privacy](#privacy) for the egress trade-off. Everything else is kept in sync with upstream.
+
 <p align="center"><b>Measure the work in a code repo by what got better, not by how many PRs were opened.</b></p>
 
 <p align="center">
